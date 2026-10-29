@@ -18,7 +18,7 @@ checksums = [
     package: "decidim-meetings",
     files: {
       # locales
-      "/config/locales/en.yml" => "deb86c1e8a0322c6a03a06cd42613701"
+      "/config/locales/en.yml" => "a569dae28b3102016422c9128913ee91"
     }
   }
 ]
