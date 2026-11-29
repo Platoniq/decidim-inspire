@@ -18,14 +18,16 @@ checksums = [
     package: "decidim-meetings",
     files: {
       # locales
-      "/config/locales/en.yml" => "a569dae28b3102016422c9128913ee91"
+      "/config/locales/en.yml" => "68c9fb23e38d14e593c8a722643cbc8f"
     }
   }
 ]
 
 describe "Overridden files", type: :view do
   checksums.each do |item|
+    # rubocop:disable RSpec/LeakyLocalVariable -- the gem path is looked up once, when the file loads
     spec = Gem::Specification.find_by_name(item[:package])
+    # rubocop:enable RSpec/LeakyLocalVariable
     item[:files].each do |file, signature|
       next unless spec
 
