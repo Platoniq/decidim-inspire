@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_29_201759) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_29_212524) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "ltree"
   enable_extension "pg_catalog.plpgsql"
@@ -2154,6 +2154,39 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_29_201759) do
     t.index ["decidim_organization_id"], name: "index_tt_badges_on_organization_id"
   end
 
+  create_table "decidim_time_tracker_checkout_responses", force: :cascade do |t|
+    t.bigint "decidim_time_tracker_time_event_id", null: false
+    t.bigint "decidim_time_tracker_activity_id", null: false
+    t.bigint "decidim_user_id", null: false
+    t.integer "work_nature"
+    t.integer "work_value"
+    t.jsonb "involved", default: [], null: false
+    t.string "usually_paid"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["decidim_time_tracker_activity_id"], name: "index_tt_checkout_responses_on_activity_id"
+    t.index ["decidim_time_tracker_time_event_id"], name: "index_tt_checkout_responses_on_time_event_id", unique: true
+    t.index ["decidim_user_id"], name: "index_tt_checkout_responses_on_user_id"
+  end
+
+  create_table "decidim_time_tracker_data_donations", force: :cascade do |t|
+    t.bigint "decidim_user_id", null: false
+    t.bigint "decidim_organization_id", null: false
+    t.boolean "consented", default: false, null: false
+    t.datetime "consented_at"
+    t.string "consent_version"
+    t.string "age_range"
+    t.string "ethnicity"
+    t.jsonb "gender_identities", default: [], null: false
+    t.string "gender_self_described"
+    t.string "disability"
+    t.string "migrant_background"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["decidim_organization_id"], name: "index_tt_data_donations_on_organization_id"
+    t.index ["decidim_user_id"], name: "index_tt_data_donations_on_user_id", unique: true
+  end
+
   create_table "decidim_time_tracker_milestones", force: :cascade do |t|
     t.bigint "decidim_user_id", null: false
     t.bigint "activity_id", null: false
@@ -2496,6 +2529,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_29_201759) do
   add_foreign_key "decidim_time_tracker_badge_tasks", "decidim_time_tracker_badges"
   add_foreign_key "decidim_time_tracker_badge_tasks", "decidim_time_tracker_tasks"
   add_foreign_key "decidim_time_tracker_badges", "decidim_organizations"
+  add_foreign_key "decidim_time_tracker_checkout_responses", "decidim_time_tracker_activities", on_delete: :cascade
+  add_foreign_key "decidim_time_tracker_checkout_responses", "decidim_time_tracker_time_events", on_delete: :cascade
+  add_foreign_key "decidim_time_tracker_checkout_responses", "decidim_users"
+  add_foreign_key "decidim_time_tracker_data_donations", "decidim_organizations"
+  add_foreign_key "decidim_time_tracker_data_donations", "decidim_users"
   add_foreign_key "decidim_time_tracker_milestones", "decidim_time_tracker_activities", column: "activity_id"
   add_foreign_key "decidim_time_tracker_skill_certifications", "decidim_time_tracker_skills"
   add_foreign_key "decidim_time_tracker_skill_certifications", "decidim_time_tracker_tasks"
