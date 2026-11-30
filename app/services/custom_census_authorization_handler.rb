@@ -16,7 +16,7 @@ class CustomCensusAuthorizationHandler < Decidim::AuthorizationHandler
   end
 
   def unique_id
-    Digest::MD5.hexdigest("#{user.email}-#{Rails.application.secrets.secret_key_base}")
+    Digest::MD5.hexdigest("#{user.email}-#{Rails.application.secret_key_base}")
   end
 
   private
